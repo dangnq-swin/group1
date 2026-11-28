@@ -266,7 +266,7 @@
 }
 
 /* Slide 3 (#pitch-profit): a paper cut-out arm
-   (images/arm-cutout.webp) carries each sticker span in from
+   (styles/images/arm-cutout.webp) carries each sticker span in from
    under the panel's left edge, presses it onto the page, and
    pulls back out — once per sticker, one after the other.
    Stagger via animation-range, NOT delay (delay is ignored
@@ -486,7 +486,7 @@
             top: calc(50% - 0.25 * 5.6em);
             width: calc(5.6em * 0.965);
             height: 5.6em;
-            background: url("../images/arm-cutout.webp") right center / contain no-repeat;
+            background: url("images/arm-cutout.webp") right center / contain no-repeat;
             filter: drop-shadow(3px 5px 0 rgb(0 0 0 / 0.22));
             pointer-events: none;
             animation: arm-place 1s linear both;
@@ -555,7 +555,7 @@
     grid-area: 1 / 1;
     width: 3rem;
     height: 1.7rem;
-    background: url("../icons/hand-arrow.svg") center / contain no-repeat;
+    background: url("images/hand-arrow.svg") center / contain no-repeat;
     transform: rotate(var(--angle, 0deg)) translateX(var(--arrow-dist));
     transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }

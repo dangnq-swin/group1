@@ -16,7 +16,7 @@
             color-mix(in srgb, var(--blue-soft) 55%, transparent),
             color-mix(in srgb, var(--blue-soft) 55%, transparent)
         ),
-        url("../images/paper-grain.svg");
+        url("images/paper-grain.svg");
     background-size: auto, 320px 320px;
     background-blend-mode: normal, multiply;
 }
@@ -166,7 +166,7 @@ table -> figure -> scroll hint.*/
     }
 }
 
-/* Scroll-down markers beneath the panels, reusing icons/hand-arrow.svg */
+/* Scroll-down markers beneath the panels, reusing styles/images/hand-arrow.svg */
 .panel-hint {
     text-align: center;
     margin: 1.5rem;
@@ -195,7 +195,7 @@ table -> figure -> scroll hint.*/
     flex: 0 0 auto;
     width: 1.5rem;
     height: 0.85rem;
-    background: url("../icons/hand-arrow.svg") center / contain no-repeat;
+    background: url("images/hand-arrow.svg") center / contain no-repeat;
     opacity: 0.72;
     rotate: -90deg;
 }
@@ -227,7 +227,7 @@ table -> figure -> scroll hint.*/
 .hint-arrow {
     width: 2.1rem;
     height: 1.15rem;
-    background: url("../icons/hand-arrow.svg") center / contain no-repeat;
+    background: url("images/hand-arrow.svg") center / contain no-repeat;
     opacity: 0.75;
 }
 
@@ -299,7 +299,7 @@ table -> figure -> scroll hint.*/
     flex: 0 0 auto;
     width: 1.5rem;
     height: 0.85rem;
-    background: url("../icons/hand-arrow.svg") center / contain no-repeat;
+    background: url("images/hand-arrow.svg") center / contain no-repeat;
     opacity: 0.72;
 }
 
@@ -707,7 +707,7 @@ body:has(#play:checked) .play-screen {
     border: 3px solid var(--ink);
     /* Override global anti rounded corner input */
     border-radius: 50% !important;
-    background: var(--ink) url("../icons/play.svg") 54% 50% / 56% no-repeat;
+    background: var(--ink) url("images/play.svg") 54% 50% / 56% no-repeat;
     box-shadow: 4px 4px 0 var(--blue-deep);
     cursor: pointer;
     transition: transform 0.12s ease, box-shadow 0.12s ease;
@@ -730,7 +730,7 @@ body:has(#play:checked) .play-screen {
 
 /* Playing: pause symbol at once; mouse clicks no longer land */
 .transport__play:checked {
-    background-image: url("../icons/pause.svg");
+    background-image: url("images/pause.svg");
     background-position: center;
     pointer-events: none;
 }

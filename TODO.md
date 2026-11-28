@@ -4,7 +4,7 @@
 
 - [x] Set up project2/, convert the home page to index.php, and extract the
        shared layout into header.inc, nav.inc, and footer.inc as needed.
-- [ ] Move CSS and images into styles/, images/, and styles/images/. Update
+- [x] Move CSS and images into styles/, images/, and styles/images/. Update
        navigation and asset links to use relative paths. Give the other
        members the shared layout early so they can use it on their pages.
 - [ ] Create the about table and build about.php to load contributions from
