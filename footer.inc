@@ -1,3 +1,5 @@
+<?php /* Set $show_acknowledgement = false on pages that place it themselves. */ ?>
+<?php if ($show_acknowledgement ?? true): ?>
 <!-- Acknowledgement of Country -->
 <aside class="country-acknowledgement" aria-label="Acknowledgement of Country">
     <p>
@@ -12,6 +14,7 @@
         Aboriginal and Torres Strait Islander peoples across Australia.
     </p>
 </aside>
+<?php endif; ?>
 
 <footer aria-label="Site">
     <p class="footer-note">&copy; 2026 Core Technology.</p>

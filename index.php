@@ -1,3 +1,36 @@
+<?php
+$page_title   = 'Home';
+$page_styles  = ['index.css', 'animation.css'];
+$current_page = 'index.php';
+ob_start(); ?>
+    <style>
+        /* Required embedded */
+        h2 strong {
+            display: inline-block;
+            background-color: var(--coral);
+            color: var(--bg);
+            padding: 0 0.2em 0.05em;
+        }
+
+        del {
+            text-decoration: none;
+            /* remove default horizontal line */
+            position: relative;
+            display: inline-block;
+        }
+
+        del::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: -10%;
+            width: 120%;
+            height: 2px;
+            background-color: currentColor;
+            transform: translateY(-50%) rotate(-15deg);
+        }
+    </style>
+<?php $page_head = ob_get_clean(); ?>
 <?php include 'header.inc'; ?>
 <?php include 'nav.inc'; ?>
 
