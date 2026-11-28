@@ -128,6 +128,7 @@ CREATE TABLE about (
     quote              VARCHAR(255) NOT NULL,
     quote_lang         VARCHAR(5)   NOT NULL,   -- lang attribute, e.g. 'vi'
     quote_translation  VARCHAR(255) NOT NULL,
+    translation_lang   VARCHAR(5)   NOT NULL,
     dream_job          VARCHAR(60)  NOT NULL,
     hometown           VARCHAR(60)  NOT NULL,
     hobbies            VARCHAR(120) NOT NULL
@@ -135,18 +136,18 @@ CREATE TABLE about (
 
 INSERT INTO about VALUES
 (1, 'Phan Cong Minh', '106400525',
- 'Designed and coded the about.html page.', NULL,
- 'Khong co viec gi kho, chi so khong co ChatGPT.', 'vi', '— Phan Cong Minh —',
+ 'Designed and coded the about.html page.', 'Database creation and management',
+ 'Khong co viec gi kho, chi so khong co ChatGPT.', 'vi', 'Nothing is difficult, I am only afraid of not having ChatGPT.', 'en',
  'Software Engineer', 'Ha Tinh', 'Eat, sleep, drink'),
 (2, 'Nguyen Quang Dang', '106409399',
- 'Designed and coded the index.html page, including the background graphics using CSS and homepage effects.', NULL,
- 'Das ist mir Wurst.', 'de', '— That is only sausage for me.',
+ 'Designed and coded the index.html page, including the background graphics using CSS and homepage effects.', 'Project Lead',
+ 'Das ist mir Wurst.', 'de', 'That is only sausage for me.', 'en',
  'Front-end architect', 'Di An', 'Play guitar and be sad'),
 (3, 'Pham Trong Quang', '104699004',
- 'Designed and coded the apply.html page.', NULL,
- 'Money buys everything, but you can still have money without having it all.', 'en', '- Pham Trong Quang -',
+ 'Designed and coded the apply.html page.', 'User Interface designing and testing',
+ 'Money buys everything, but you can still have money without having it all.', 'en', 'Tiền mua được mọi thứ, nhưng bạn vẫn có thể có tiền mà không có tất cả.', 'vi',
  'IoT Engineering', 'Nghe An', 'Playing sports, travelling'),
 (4, 'Le Man Doanh', '106424907',
- 'Designed and coded the jobs.html page.', NULL,
- 'Set yourself apart from the old condition.', 'en', '— You are, after all, free spirits.',
+ 'Designed and coded the jobs.html page.', 'User Experience testing',
+ 'Set yourself apart from the old condition.', 'en', 'Hãy tách mình ra khỏi những khuôn khổ cũ.', 'vi',
  'Game developer', 'Da Nang', 'Play piano and be sad');

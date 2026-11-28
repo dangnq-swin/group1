@@ -3,6 +3,23 @@ $page_title   = 'About';
 $page_styles  = [];
 $current_page = 'about.php';
 $show_acknowledgement = false; // shown inside <main> on this page
+
+require_once 'settings.php';
+
+$members = [];
+try {
+    $conn = mysqli_connect($host, $user, $pwd, $sql_db);
+    $result = mysqli_query($conn, 'SELECT * FROM about ORDER BY member_id');
+    $members = mysqli_fetch_all($result, MYSQLI_ASSOC);
+    mysqli_close($conn);
+} catch (mysqli_sql_exception $e) {
+    $db_error = true;
+}
+
+function e(?string $value): string
+{
+    return htmlspecialchars($value ?? '', ENT_QUOTES);
+}
 ob_start(); ?>
   <!-- Embedded CSS: rules that only apply to the About page.
        Colours come from the shared palette in styles.css (var(--...)),
@@ -373,47 +390,23 @@ ob_start(); ?>
   <!-- 3. Members -->
   <section id="members" aria-labelledby="members-title">
     <h2 id="members-title">Who we are and what we built</h2>
+<?php if (!empty($db_error)): ?>
+    <p class="note">Member details are unavailable right now. Please try again later.</p>
+<?php endif; ?>
     <div class="grid grid--2 members-grid">
-
-      <article class="member" id="member-1">
-        <h3>Phan Cong Minh <span class="student-id">106400525</span></h3>
-        <p><strong>Contributions:</strong> Designed and coded the about.html page.</p>
+<?php foreach ($members as $m): ?>
+      <article class="member" id="member-<?= (int) $m['member_id'] ?>">
+        <h3><?= e($m['full_name']) ?> <span class="student-id"><?= e($m['student_id']) ?></span></h3>
+        <p><strong>Part 1:</strong> <?= e($m['part1_contribution']) ?></p>
+<?php if ($m['part2_contribution'] !== null): ?>
+        <p><strong>Part 2:</strong> <?= e($m['part2_contribution']) ?></p>
+<?php endif; ?>
         <blockquote>
-          <p class="quote" lang="vi">Khong co viec gi kho, chi so khong co ChatGPT.</p>
-          <p class="quote-trans"> — Phan Cong Minh — </p>
+          <p class="quote" lang="<?= e($m['quote_lang']) ?>"><?= e($m['quote']) ?></p>
+          <p class="quote-trans" lang="<?= e($m['translation_lang']) ?>"><?= e($m['quote_translation']) ?></p>
         </blockquote>
       </article>
-
-      <article class="member" id="member-2">
-        <h3>Nguyen Quang Dang <span class="student-id">104123457</span></h3>
-        <p><strong>Contributions:</strong> designed and coded the index.html page, including the background graphics
-          using
-          CSS and homepage effects.</p>
-        <blockquote>
-          <p class="quote" lang="de">Das ist mir Wurst.</p>
-          <p class="quote-trans">— That is only sausage for me.</p>
-        </blockquote>
-      </article>
-
-      <article class="member" id="member-3">
-        <h3>Pham Trong Quang <span class="student-id">104699004/span></h3>
-        <p><strong>Contributions:</strong> Designed and coded the apply.html page.</p>
-        <blockquote>
-          <p class="quote" lang="la">Money buys everything, but you can still have money without having it all.</p>
-          <p class="quote-trans">- Pham Trong Quang -</p>
-          </p>
-        </blockquote>
-      </article>
-
-      <article class="member" id="member-4">
-        <h3>Le Man Doanh <span class="student-id">106424907</span></h3>
-        <p><strong>Contributions:</strong> Designed and coded the jobs.html page.</p>
-        <blockquote>
-          <p class="quote" lang="la">Set yourself apart from the old condition. </p>
-          <p class="quote-trans">— You are, after all, free spirits.</p>
-        </blockquote>
-      </article>
-
+<?php endforeach; ?>
     </div>
   </section>
 
@@ -519,30 +512,14 @@ ob_start(); ?>
           </tr>
         </thead>
         <tbody>
+<?php foreach ($members as $m): ?>
           <tr>
-            <th scope="row"><a href="#member-1">Phan Cong Minh</a></th>
-            <td>Software Engineer</td>
-            <td>Ha Tinh</td>
-            <td>Eat, sleep, drink</td>
+            <th scope="row"><a href="#member-<?= (int) $m['member_id'] ?>"><?= e($m['full_name']) ?></a></th>
+            <td><?= e($m['dream_job']) ?></td>
+            <td><?= e($m['hometown']) ?></td>
+            <td><?= e($m['hobbies']) ?></td>
           </tr>
-          <tr>
-            <th scope="row"><a href="#member-2">Nguyen Quang Dang</a></th>
-            <td>Front-end architect</td>
-            <td>Di An</td>
-            <td>Play guitar and be sad</td>
-          </tr>
-          <tr>
-            <th scope="row"><a href="#member-3">Pham Trong Quang</a></th>
-            <td>IoT Engineering</td>
-            <td>Nghe An</td>
-            <td>Playing sports, travelling </td>
-          </tr>
-          <tr>
-            <th scope="row"><a href="#member-4">Le Man Doanh</a></th>
-            <td>Game developer</td>
-            <td>Da Nang</td>
-            <td>Play piano and be sad</td>
-          </tr>
+<?php endforeach; ?>
         </tbody>
       </table>
     </div>

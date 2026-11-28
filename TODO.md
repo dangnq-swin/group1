@@ -2,7 +2,7 @@
 
 ## Person 1 — Shared PHP Layout, About Page, and Packaging
 
-- [ ] Set up project2/, convert the home page to index.php, and extract the
+- [x] Set up project2/, convert the home page to index.php, and extract the
        shared layout into header.inc, nav.inc, and footer.inc as needed.
 - [ ] Move CSS and images into styles/, images/, and styles/images/. Update
        navigation and asset links to use relative paths. Give the other
@@ -35,16 +35,16 @@
 
 ## Person 3 — Phan Cong Minh — Database Settings, Jobs Page, and Search
 
-- [ ] Create settings.php with the local DB host, username, database name,
+- [x] Create settings.php with the local DB host, username, database name,
        and a blank database password. Make sure every database connection uses
        it.
-- [ ] Create and seed the jobs table using all the content from the Part 1
+- [x] Create and seed the jobs table using all the content from the Part 1
        Jobs page. Use field types that match the data and agree on the job
        reference format with Persons 2 and 4.
 - [ ] Build jobs.php to render all job details dynamically from the database.
        Add a search bar that submits to search.php and queries the database
        using prepared statements.
-- [ ] Provide the jobs schema and seed data for the combined SQL file.
+- [x] Provide the jobs schema and seed data for the combined SQL file.
 - [ ] Cross-test Person 1’s work: Follow navigation from index.php, check
        images and styles, and verify the About page loads all four
        contributions.
@@ -61,7 +61,7 @@
        selected job reference. Use prepared statements, validate status
        values, and protect changes with POST and CSRF tokens. Ask for
        confirmation before bulk deletion.
-- [ ] Provide the user schema and marker account seed for the combined SQL
+- [x] Provide the user schema and marker account seed for the combined SQL
        file.
 - [ ] Cross-test Person 2’s work: Try a valid submission, invalid fields, and
        direct access to process_eoi.php; verify that only valid submissions
