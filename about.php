@@ -4,21 +4,16 @@ $page_styles  = [];
 $current_page = 'about.php';
 $show_acknowledgement = false; // shown inside <main> on this page
 
-require_once 'settings.php';
+require_once 'functions.inc';
 
 $members = [];
 try {
-    $conn = mysqli_connect($host, $user, $pwd, $sql_db);
+    $conn = db_connect();
     $result = mysqli_query($conn, 'SELECT * FROM about ORDER BY member_id');
     $members = mysqli_fetch_all($result, MYSQLI_ASSOC);
     mysqli_close($conn);
 } catch (mysqli_sql_exception $e) {
     $db_error = true;
-}
-
-function e(?string $value): string
-{
-    return htmlspecialchars($value ?? '', ENT_QUOTES);
 }
 ob_start(); ?>
   <!-- Embedded CSS: rules that only apply to the About page.

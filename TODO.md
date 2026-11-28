@@ -41,7 +41,7 @@
 - [x] Create and seed the jobs table using all the content from the Part 1
        Jobs page. Use field types that match the data and agree on the job
        reference format with Persons 2 and 4.
-- [ ] Build jobs.php to render all job details dynamically from the database.
+- [x] Build jobs.php to render all job details dynamically from the database.
        Add a search bar that submits to search.php and queries the database
        using prepared statements.
 - [x] Provide the jobs schema and seed data for the combined SQL file.
