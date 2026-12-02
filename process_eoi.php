@@ -1,6 +1,8 @@
 <?php
 require_once 'eoi.inc';
 
+start_session();
+
 if ($_SERVER['REQUEST_METHOD'] !== 'POST' || empty($_POST)) {
     header('Location: apply.php');
     exit;
@@ -40,8 +42,11 @@ if ($job_ref === '') {
 foreach (['First name' => $first_name, 'Last name' => $last_name] as $label => $name) {
     if ($name === '') {
         $errors[] = "$label is required.";
-    } elseif (!preg_match('/^\p{L}{1,20}$/u', $name)) {
-        $errors[] = "$label must be letters only, at most 20 characters.";
+    } elseif (mb_strlen($name) > 20) {
+        $errors[] = "$label must be at most 20 characters.";
+    } elseif (!preg_match("/^\p{L}+(?:[ '’-]\p{L}+)*$/u", $name)) {
+        // Single spaces, hyphens and apostrophes between letters, e.g. O'Brien, Mary-Jane, Van Der Berg.
+        $errors[] = "$label may only contain letters, with single spaces, hyphens or apostrophes between them.";
     }
 }
 
@@ -87,8 +92,8 @@ if ($email === '') {
 
 if ($phone === '') {
     $errors[] = 'Phone number is required.';
-} elseif (!preg_match('/^[\d ]{8,12}$/', $phone)) {
-    $errors[] = 'Phone number must be 8 to 12 digits or spaces.';
+} elseif (!preg_match('/^\d(?: *\d)*$/', $phone) || !preg_match('/^\d{8,12}$/', str_replace(' ', '', $phone))) {
+    $errors[] = 'Phone number must be 8 to 12 digits; spaces between digits are allowed.';
 }
 
 $skill_flags = array_fill_keys(EOI_SKILLS, 0);
@@ -129,7 +134,7 @@ if (!$errors) {
                  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
             $params = [
                 $job_ref, $first_name, $last_name, $dob->format('Y-m-d'), $gender, $street, $suburb,
-                $state, $postcode, $email, $phone, ...array_values($skill_flags),
+                $state, $postcode, $email, str_replace(' ', '', $phone), ...array_values($skill_flags),
                 $other === '' ? null : $other,
             ];
             mysqli_stmt_bind_param($stmt, 'sssssssssssiiiiis', ...$params);
@@ -143,7 +148,22 @@ if (!$errors) {
     }
 }
 
-$page_title   = $eoi_number ? 'Application received' : 'Application not submitted';
+if ($errors || $db_error) {
+    // Send the applicant back to the form with their answers kept.
+    $_SESSION['eoi_form'] = [
+        'errors' => $db_error ? ['We could not save your application right now. Please try again later.'] : $errors,
+        'old'    => [
+            'job_ref' => $job_ref, 'first_name' => $first_name, 'last_name' => $last_name, 'dob' => $dob_input,
+            'gender' => $gender, 'street' => $street, 'suburb' => $suburb, 'state' => $state,
+            'postcode' => $postcode, 'email' => $email, 'phone' => $phone, 'other_skills' => $other,
+            'skills' => array_values(array_filter($skills, 'is_string')),
+        ],
+    ];
+    header('Location: apply.php');
+    exit;
+}
+
+$page_title   = 'Application received';
 $page_styles  = ['apply.css'];
 $current_page = 'apply.php';
 ?>
@@ -152,26 +172,11 @@ $current_page = 'apply.php';
 
 <main id="main" class="stack">
   <section class="hero-copy">
-<?php if ($eoi_number): ?>
     <h1>Application received</h1>
     <p>Thank you, <?= e($first_name) ?>. Your application for <?= e($job_ref) ?> has been submitted.</p>
     <p>Your EOI number is <strong class="eoi-number"><?= (int) $eoi_number ?></strong>. Please keep it for your
       records.</p>
     <p><a href="jobs.php">Back to open positions</a></p>
-<?php elseif ($db_error): ?>
-    <h1>Application not submitted</h1>
-    <p>We could not save your application right now. Please try again later.</p>
-    <p><a href="apply.php">Back to the application form</a></p>
-<?php else: ?>
-    <h1>Application not submitted</h1>
-    <p>Please fix the following and submit the form again:</p>
-    <ul class="form-errors" role="alert">
-<?php foreach ($errors as $error): ?>
-      <li><?= e($error) ?></li>
-<?php endforeach; ?>
-    </ul>
-    <p><a href="apply.php">Back to the application form</a></p>
-<?php endif; ?>
   </section>
 </main>
 

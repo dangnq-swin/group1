@@ -1,0 +1,82 @@
+/* Manager page styles. Loaded after styles.css and apply.css. */
+
+.manage-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    box-shadow: var(--shadow-block);
+}
+
+/* The wrapper already draws the shadow */
+.table-wrap table {
+    min-width: 52rem;
+    box-shadow: none;
+}
+
+.table-wrap small {
+    color: var(--muted);
+}
+
+.status-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.status-form select {
+    padding: 0.4rem;
+    border: 2px solid var(--ink);
+    border-radius: 0;
+    background: var(--bg);
+    font: inherit;
+}
+
+.status-form button {
+    padding: 0.4rem 0.8rem;
+    box-shadow: 3px 3px 0 var(--coral);
+}
+
+.form-success {
+    padding: 0.8rem 1rem;
+    border: 2px solid var(--ink);
+    border-left: 6px solid var(--seafoam-deep);
+    background: var(--seafoam-soft);
+}
+
+.confirm-box {
+    padding: 1.2rem 1.4rem;
+    border: 2px solid var(--ink);
+    border-left: 6px solid var(--coral);
+    background: var(--pink-sand);
+}
+
+.confirm-box .btn-row {
+    margin-top: 1rem;
+}
+
+button.button--danger {
+    background: var(--coral);
+    box-shadow: 4px 4px 0 var(--ink);
+}
+
+button.button--danger:hover {
+    background: #FF8F76;
+    box-shadow: 6px 6px 0 var(--ink);
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}

@@ -161,6 +161,20 @@ legend {
     background: var(--bg);
 }
 
+section.form-errors {
+    padding-left: 1rem;
+}
+
+.form-errors h2 {
+    margin-bottom: 0.5rem;
+    font-size: 1.05rem;
+}
+
+.form-errors ul {
+    margin: 0;
+    padding-left: 1.2rem;
+}
+
 .eoi-number {
     padding: 0.05rem 0.5rem;
     border: 2px solid var(--ink);

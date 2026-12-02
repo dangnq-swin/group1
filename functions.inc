@@ -13,3 +13,13 @@ function e(?string $value): string
 {
     return htmlspecialchars($value ?? '', ENT_QUOTES);
 }
+
+function start_session(): void
+{
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start([
+            'cookie_httponly' => true,
+            'cookie_samesite' => 'Strict',
+        ]);
+    }
+}

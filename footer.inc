@@ -23,6 +23,7 @@
         <li><a href="https://group1-cos10026.atlassian.net">Jira project</a></li>
         <li><a href="https://github.com/dangnq-swin/group1">GitHub repository</a></li>
         <li><a href="mailto:hi@coretechnology.example">hi@coretechnology.example</a></li>
+        <li><a href="manage.php">Manager login</a></li>
     </ul>
 </footer>
 

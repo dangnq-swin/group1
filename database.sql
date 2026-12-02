@@ -117,7 +117,6 @@ INSERT INTO user (username, password_hash, role) VALUES
 
 -- ---------------------------------------------------------------------
 -- about: group member details and contributions for about.php
--- TODO: fill in part2_contribution for each member before submission.
 -- ---------------------------------------------------------------------
 CREATE TABLE about (
     member_id          TINYINT UNSIGNED NOT NULL PRIMARY KEY,  -- display order
@@ -136,18 +135,18 @@ CREATE TABLE about (
 
 INSERT INTO about VALUES
 (1, 'Phan Cong Minh', '106400525',
- 'Designed and coded the about.html page.', 'Database creation and management',
+ 'Designed and coded the about.html page.', 'Built the jobs table and the database-driven jobs page with search.',
  'Khong co viec gi kho, chi so khong co ChatGPT.', 'vi', 'Nothing is difficult, I am only afraid of not having ChatGPT.', 'en',
  'Software Engineer', 'Ha Tinh', 'Eat, sleep, drink'),
 (2, 'Nguyen Quang Dang', '106409399',
- 'Designed and coded the index.html page, including the background graphics using CSS and homepage effects.', 'Project Lead',
+ 'Designed and coded the index.html page, including the background graphics using CSS and homepage effects.', 'Led the project and built the manager login and manage.php.',
  'Das ist mir Wurst.', 'de', 'That is only sausage for me.', 'en',
  'Front-end architect', 'Di An', 'Play guitar and be sad'),
 (3, 'Pham Trong Quang', '104699004',
- 'Designed and coded the apply.html page.', 'User Interface designing and testing',
+ 'Designed and coded the apply.html page.', 'Built the application form and its server-side processing in process_eoi.php.',
  'Money buys everything, but you can still have money without having it all.', 'en', 'Tiền mua được mọi thứ, nhưng bạn vẫn có thể có tiền mà không có tất cả.', 'vi',
  'IoT Engineering', 'Nghe An', 'Playing sports, travelling'),
 (4, 'Le Man Doanh', '106424907',
- 'Designed and coded the jobs.html page.', 'User Experience testing',
+ 'Designed and coded the jobs.html page.', 'Converted the site to shared PHP includes and loaded the About page from the database.',
  'Set yourself apart from the old condition.', 'en', 'Hãy tách mình ra khỏi những khuôn khổ cũ.', 'vi',
  'Game developer', 'Da Nang', 'Play piano and be sad');

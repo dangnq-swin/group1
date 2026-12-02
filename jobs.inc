@@ -64,7 +64,7 @@ function job_card(array $job, bool $with_aside = false): void
     <?php job_list('ul', $job['preferable_reqs']); ?>
 
     <div class="btn-row" style="margin-top: 1.25rem;">
-      <a class="btn" href="apply.php">Apply for this role</a>
+      <a class="btn" href="apply.php?job_ref=<?= e($job['job_ref']) ?>">Apply for this role</a>
     </div>
   </section>
 <?php }
