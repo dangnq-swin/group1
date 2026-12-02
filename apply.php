@@ -14,7 +14,7 @@ $current_page = 'apply.php';
       skills”.</p>
   </section>
 
-  <form action="https://mercury.swin.edu.au/itread/process.php" method="post" novalidate>
+  <form action="process_eoi.php" method="post" novalidate>
     <h2>Your details</h2>
 
     <div class="form-grid">

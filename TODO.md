@@ -18,17 +18,17 @@
 
 ## Person 2 — Application form and EOI processing
 
-- [ ] Convert the Part 1 application form to apply.php, preserve its fields,
+- [x] Convert the Part 1 application form to apply.php, preserve its fields,
        and POST to process_eoi.php. Disable browser validation with
        novalidate; enforce all validation on the server.
-- [ ] Create the eoi table in PHP if it does not exist, with a column for
+- [x] Create the eoi table in PHP if it does not exist, with a column for
        every application field, an auto-generated EOInumber, and a status
        restricted to New, Current, or Final, defaulting to New.
-- [ ] In process_eoi.php, redirect direct or empty requests. For submitted
+- [x] In process_eoi.php, redirect direct or empty requests. For submitted
        forms, trim and sanitise input, handle slashes as specified, validate
        required fields and formats, and show useful errors. Use a prepared
        statement to insert records and escape values when displaying them.
-- [ ] Show the generated EOInumber on success. Share the EOI schema with
+- [x] Show the generated EOInumber on success. Share the EOI schema with
        Person 4 early and supply the matching schema for the submission SQL.
 - [ ] Cross-test Person 4’s work: Verify login protection, filters, sorting,
        status updates, and deletion with test EOIs.

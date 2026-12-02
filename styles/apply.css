@@ -154,3 +154,16 @@ legend {
 .req {
     color: var(--blue-deep);
 }
+.form-errors {
+    padding: 0.8rem 1rem 0.8rem 2rem;
+    border: 2px solid var(--ink);
+    border-left: 6px solid var(--coral);
+    background: var(--bg);
+}
+
+.eoi-number {
+    padding: 0.05rem 0.5rem;
+    border: 2px solid var(--ink);
+    background: var(--blue-soft);
+    font-variant-numeric: lining-nums tabular-nums;
+}
