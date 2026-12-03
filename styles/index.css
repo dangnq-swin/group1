@@ -12,10 +12,8 @@
     background-color: var(--blue-soft);
     /* wrinkled paper grain pattern with opacity */
     background-image:
-        linear-gradient(
-            color-mix(in srgb, var(--blue-soft) 55%, transparent),
-            color-mix(in srgb, var(--blue-soft) 55%, transparent)
-        ),
+        linear-gradient(color-mix(in srgb, var(--blue-soft) 55%, transparent),
+            color-mix(in srgb, var(--blue-soft) 55%, transparent)),
         url("images/paper-grain.svg");
     background-size: auto, 320px 320px;
     background-blend-mode: normal, multiply;
@@ -534,7 +532,7 @@ h2.pitch-subtitle {
     font-size: clamp(2.6rem, 5.5vw, 3.8rem);
     font-weight: 900;
     line-height: 1;
-    color: var(--coral);
+    color: var(--blue-deep);
 }
 
 .deck-stat__label {
