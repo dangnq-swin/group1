@@ -81,7 +81,9 @@ CREATE TABLE IF NOT EXISTS eoi (
     status             ENUM('New', 'Current', 'Final') NOT NULL DEFAULT 'New',
     submitted_at       TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
     INDEX idx_eoi_job_ref (job_ref),
-    INDEX idx_eoi_name (last_name, first_name)
+    INDEX idx_eoi_name (last_name, first_name),
+    CONSTRAINT fk_eoi_job FOREIGN KEY (job_ref) REFERENCES jobs (job_ref)
+        ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- user: manager accounts for manage.php
