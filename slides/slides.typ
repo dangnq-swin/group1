@@ -1,9 +1,9 @@
-// Build from the repo root so images and the bundled font resolve:
-//   typst compile --root . --font-path slides/fonts slides/slides.typ
-// Speaker notes beside each slide (for a single screen):
-//   typst compile --root . --font-path slides/fonts --input notes=true slides/slides.typ slides/slides-notes.pdf
-// Speaker notes for pdfpc (dual screen):
-//   typst eval --root . --font-path slides/fonts --in slides/slides.typ 'query(<pdfpc-file>).first().value' > slides/slides.pdfpc
+// Run from the repo root.
+// Submission:
+//   typst compile --root . --font-path slides/fonts --input handout=true slides/slides.typ
+// Presentation:
+//   typst compile --root . --font-path slides/fonts slides/slides.typ slides/presentation.pdf
+//   typst eval --root . --font-path slides/fonts --in slides/slides.typ 'query(<pdfpc-file>).first().value' > slides/presentation.pdfpc
 
 #import "@preview/touying:0.8.0": *
 #import themes.simple: *
@@ -22,34 +22,36 @@
 #let pink-sand = rgb("#F7EEED")
 #let blue-soft = rgb("#E6EFF9")
 #let seafoam-deep = rgb("#00785C")
+#let coral-soft = rgb("#FFE1D9")
+
+#let diagram = diagram.with(edge-stroke: 2pt + ink, mark-scale: 70%)
+#let edge = edge.with(label-sep: 5pt)
 
 #let display = text.with(font: "Truculenta", weight: 700, tracking: -0.03em)
+// Capitals to small caps; Truculenta has no small caps, so keep this out of headings.
+#let ac = text.with(features: ("c2sc",))
 
 // Hard offset shadow, same as --shadow-block on the site.
 #let card(fill: paper, inset: 14pt, body) = block(breakable: false, inset: (right: 6pt, bottom: 6pt), layout(size => {
-  let face = block(fill: fill, stroke: 2pt + ink, radius: 4pt, inset: inset, clip: true, width: size.width - 6pt, body)
-  place(dx: 6pt, dy: 6pt, block(fill: ink, radius: 4pt, width: size.width - 6pt, height: measure(face).height))
+  let face = block(fill: fill, stroke: 2pt + ink, inset: inset, clip: true, width: size.width - 6pt, body)
+  place(dx: 6pt, dy: 6pt, block(fill: ink, width: size.width - 6pt, height: measure(face).height))
   face
 }))
 
 #let by(name) = place(top + right, dy: -2.05em, dx: -1.4cm, box(
   fill: seafoam-soft,
   stroke: 1.5pt + ink,
-  radius: 99pt,
   inset: (x: 10pt, y: 5pt),
   text(size: 14pt)[Presenter: *#name*],
 ))
 
-#let section-slide(config: (:), body) = touying-slide-wrapper(self => {
+// Touying passes none as the body, since sections here have none.
+#let section-slide(config: (:), _) = touying-slide-wrapper(self => {
   self = utils.merge-dicts(self, config-page(fill: blue, header: none, footer: none), config)
   touying-slide(
     self: self,
     setting: it => align(horizon, it),
-    [
-      #display(size: 56pt, utils.display-current-heading(level: 1))
-      #v(-0.6em)
-      #text(size: 24pt, fill: blue-deep, body)
-    ],
+    display(size: 56pt, utils.display-current-heading(level: 1)),
   )
 })
 
@@ -57,7 +59,7 @@
   aspect-ratio: "16-9",
   header: none,
   header-right: box(image("/slides/images/swinburne-logo-small.svg", height: 1cm)),
-  footer: text(fill: muted)[Core Technology · COS10026],
+  footer: text(fill: muted)[Core Technology · #ac[COS]10026],
   footer-right: none,
   subslide-preamble: block(below: 1em)[
     #display(size: 34pt, utils.display-current-heading(level: 2))
@@ -67,8 +69,7 @@
   config-page(fill: bg, margin: (x: 1.8cm, top: 1.9cm, bottom: 1.4cm)),
   config-common(
     new-section-slide-fn: section-slide,
-    receive-body-for-new-section-slide-fn: true,
-    show-notes-on-second-screen: if sys.inputs.at("notes", default: "false") == "true" { right },
+    handout: sys.inputs.at("handout", default: "false") == "true",
   ),
   config-colors(primary: blue-deep, neutral-light: muted),
   config-info(title: [Core Technology], subtitle: [COS10026 Web Technology]),
@@ -82,22 +83,23 @@
 #show raw.where(block: true): block.with(
   fill: paper,
   inset: 14pt,
-  radius: 4pt,
   stroke: 1.5pt + ink,
   width: 100%,
 )
 
 #let flow-node(pos, body, fill: paper, name: none) = node(
   pos,
-  text(size: 20pt, body),
+  body,
   fill: fill,
   stroke: 2pt + ink,
-  corner-radius: 4pt,
   inset: 12pt,
   name: name,
 )
+// A fletcher diagram that reveals at each pause; hidden parts still take their space.
+#let flowchart = touying-reducer.with(reduce: diagram, cover: fletcher.cetz.draw.hide.with(bounds: true))
 
 #title-slide[
+  #pdfpc.config(default-transition: (type: "fade", duration-seconds: 0.3))
   #align(left)[
     #image("/slides/images/swinburne-logo.svg", height: 2cm)
     #display(size: 64pt)[COS10026 Presentation]
@@ -113,14 +115,15 @@
 
 == Meet the Team
 
+#let member(name, role) = card[*#name* \ #text(size: 19pt, fill: muted, role)]
 #grid(
   columns: (1fr, 1fr),
   gutter: 18pt,
-  card[*Phan Cong Minh* \ #text(size: 19pt, fill: muted)[Jobs table + job search]],
-  card[*Nguyen Quang Dang* \ #text(size: 19pt, fill: muted)[Project lead · manager login + dashboard]],
+  member[Phan Cong Minh][Jobs table + job search],
+  member[Nguyen Quang Dang][Project lead · manager login + dashboard],
 
-  card[*Pham Trong Quang* \ #text(size: 19pt, fill: muted)[Application form + server-side processing]],
-  card[*Le Man Doanh* \ #text(size: 19pt, fill: muted)[PHP includes + database-driven About page]],
+  member[Pham Trong Quang][Application form + server-side processing],
+  member[Le Man Doanh][#ac[PHP] includes + database-driven About page],
 )
 
 #speaker-note[
@@ -149,13 +152,13 @@
   gutter: 18pt,
   card(fill: sand)[
     *Part 1: Static Front End*
-    - 4 pages in HTML5 + CSS
+    - 4 pages in #ac[HTML]5 + #ac[CSS]
     - Client-side validation only
-    - No frameworks
+    - No framework(s)
   ],
   card(fill: seafoam-soft)[
     *Part 2: Dynamic Back End*
-    - Converted to PHP + MySQL
+    - Converted to #ac[PHP] + #ac[SQL]
     - Additional server-side validation
     - Manager dashboard
   ],
@@ -173,32 +176,89 @@
 
 == Site Map
 
-#set text(size: 18pt)
-#align(center + horizon, diagram(
-  spacing: (40pt, 38pt),
-  edge-stroke: 2pt + ink,
-  mark-scale: 70%,
-  flow-node((0, 0), [`index.php`], fill: sand),
-  flow-node((1, 0), [`jobs.php`], fill: blue),
-  flow-node((2, 0), [`apply.php`], fill: seafoam-soft),
-  flow-node((3, 0), [`about.php`], fill: sand),
-  flow-node((1, 1), [`search.php`], fill: blue),
-  flow-node((2, 1), [`process_eoi.php`], fill: seafoam-soft),
-  flow-node((0, 2), [`login.php`]),
-  flow-node((1, 2), [`manage.php`]),
-  flow-node((2, 2), [`logout.php`]),
-  edge((1, 0), (1, 1), "-|>"),
-  edge((2, 0), (2, 1), "-|>", [POST], label-side: right),
-  edge((0, 2), (1, 2), "-|>"),
-  edge((1, 2), (2, 2), "-|>"),
-  node(enclose: ((0, 2), (2, 2)), stroke: (paint: muted, dash: "dashed"), inset: 12pt, corner-radius: 6pt),
-  node((3, 2), text(fill: muted)[manager only]),
-))
+#let chip(name, fill) = box(
+  fill: fill,
+  stroke: 1pt + ink,
+  inset: (x: 5pt, y: 2pt),
+  text(size: 12pt, raw(name)),
+)
+#let jobs-t = chip("jobs", blue)
+#let eoi-t = chip("eoi", seafoam-soft)
+#let user-t = chip("user", sand)
+#let about-t = chip("about", pink-sand)
+
+// Shadowed card sized to its content, so fletcher can measure it.
+#let page-card(file, what, ..tables) = context {
+  let face = block(fill: paper, stroke: 2pt + ink, inset: (x: 9pt, y: 5pt), align(left)[
+    #text(size: 17pt, weight: "bold", raw(file)) \
+    #text(size: 14pt, fill: muted, what)
+    #if tables.pos().len() > 0 [ \ #tables.pos().join(h(3pt))]
+  ])
+  let (width, height) = measure(face)
+  box(inset: (right: 5pt, bottom: 5pt), {
+    place(dx: 5pt, dy: 5pt, box(width: width, height: height, fill: ink))
+    face
+  })
+}
+#let lane(enclose, fill) = node(
+  enclose: enclose,
+  fill: fill,
+  stroke: (paint: muted, thickness: 1.5pt, dash: "dashed"),
+  inset: 9pt,
+  snap: false,
+  layer: -2,
+)
+#let tag(it) = text(size: 15pt, weight: "bold", fill: blue-deep, tracking: 0.04em, smallcaps(all: true, it))
+
+#v(-0.6em)
+#[
+  #set text(size: 15pt)
+  #align(center + horizon, flowchart(
+    spacing: (52pt, 34pt),
+    node-inset: 0pt,
+    node((0, 1), align(left)[#tag[Public] \ #text(size: 15pt, fill: muted)[linked in `nav.inc`]], name: <public>),
+    node((0, 0), page-card("index.php", [Landing pitch]), name: <index>),
+    node((1, 0), page-card("jobs.php", [Open roles], jobs-t), name: <jobs>),
+    node((2, 0), page-card("apply.php", [#ac[EOI] form], jobs-t), name: <apply>),
+    node((3, 0), page-card("about.php", [The team], about-t), name: <about>),
+    edge(<index>, <jobs>, "-|>"),
+    edge(<jobs>, <apply>, "-|>", [job\_ref]),
+    pause,
+
+    node((1, 1), page-card("search.php", [Keyword search], jobs-t), name: <search>),
+    node((2, 1), page-card("process_eoi.php", [Validate + save], jobs-t, eoi-t), name: <process>),
+    edge(<jobs>, <search>, "-|>", ac[GET], label-side: left),
+    edge(<apply>, <process>, "-|>", ac[POST], label-side: left),
+    // A lane must follow the nodes it encloses, but this one shows from the first step.
+    meanwhile,
+    lane((<index>, <about>, <search>, <process>, <public>), blue-soft),
+    pause,
+    pause,
+
+    node((0, 2), align(left)[#tag[Manager only] \ #text(size: 15pt, fill: muted)[via footer link]], name: <manager>),
+    node((1, 2), page-card("login.php", [Sign in], user-t), name: <login>),
+    node((2, 2), page-card("manage.php", [#ac[EOI] dashboard], eoi-t), name: <manage>),
+    node((3, 2), page-card("logout.php", [End session]), name: <logout>),
+    lane((<login>, <logout>, <manager>), pink-sand),
+    edge(<login>, <manage>, "-|>", [session], shift: 7pt),
+    edge(<manage>, <login>, "--|>", stroke: 1.5pt + muted, [signed out], shift: 7pt, label-side: left),
+    edge(<manage>, <logout>, "-|>", ac[POST]),
+  ))
+  #v(0.4em)
+  #meanwhile
+  #align(center)[
+    #(jobs-t, eoi-t, user-t, about-t).join(h(4pt))
+    #h(6pt)
+    #text(size: 17pt, fill: muted)[MySQL tables]
+  ]
+]
 
 #speaker-note[
-  Top row: the four public pages in the nav. Jobs links to `search.php` for keyword search; `apply.php` posts to `process_eoi.php`.
+  Blue lane: the four public pages in the nav. Jobs links to `search.php` for keyword search, and each job's apply button passes its `job_ref` to `apply.php`, which posts to `process_eoi.php`.
 
-  Bottom row: the manager area. `manage.php` redirects to `login.php` when you're signed out, and `logout.php` only accepts a POST.
+  The chips on each card show which MySQL tables that page touches, in the same colours as the schema slides: jobs, search and the apply dropdown read `jobs`, `process_eoi.php` writes `eoi`, `manage.php` reads and updates it, About reads `about`, and login checks `user`.
+
+  Pink lane: the manager area, reached from the footer link. `manage.php` redirects to `login.php` when you're signed out, and `logout.php` only accepts a POST.
 
   Every page shares `header.inc`, `nav.inc` and `footer.inc`; pages that use the database or session also load `functions.inc`.
 
@@ -207,32 +267,32 @@
 
 = Design & Layout
 
-== Palette: Inspired by Fender
+== Palette: Inspired by Guitars
 
-#let swatch(c, name, hex, fender: none) = stack(
+#let swatch(c, name, hex, fender) = stack(
   spacing: 6pt,
-  box(width: 100%, height: 2.1cm, fill: c, stroke: 2pt + ink, radius: 4pt),
+  box(width: 100%, height: 2.1cm, fill: c, stroke: 2pt + ink),
   text(size: 18pt, weight: "bold", name),
   text(size: 19pt, fill: muted, raw(hex)),
-  if fender != none { text(size: 16pt, fill: blue-deep, fender) },
+  text(size: 15pt, fill: blue-deep, fender),
 )
 #grid(
   columns: (1fr,) * 6,
   column-gutter: 14pt,
-  row-gutter: 22pt,
-  swatch(bg, "Cream", "#FAF6EE", fender: "Olympic White"),
-  swatch(pink-sand, "Pink sand", "#F7EEED"),
-  swatch(sand, "Sand", "#F0E6D3"),
-  swatch(coral, "Coral", "#FF6B4A", fender: "Tahitian Coral"),
-  swatch(muted, "Muted", "#5C5750"),
-  swatch(ink, "Ink", "#1A1815"),
+  row-gutter: 18pt,
+  swatch(bg, "Cream", "#FAF6EE", "Olympic White"),
+  swatch(pink-sand, "Pink sand", "#F7EEED", "Shell Pink"),
+  swatch(sand, "Sand", "#F0E6D3", "Desert Sand"),
+  swatch(coral, "Coral", "#FF6B4A", "Tahitian Coral"),
+  swatch(muted, "Muted", "#5C5750", "Charcoal Frost Metallic"),
+  swatch(ink, "Ink", "#1A1815", "Black"),
 
-  swatch(blue-soft, "Blue soft", "#E6EFF9"),
-  swatch(blue, "Pastel blue", "#BFD8F0", fender: "Sonic Blue"),
-  swatch(blue-deep, "Deep blue", "#2E5F8F"),
-  swatch(seafoam-soft, "Seafoam soft", "#DFF5E9"),
-  swatch(seafoam, "Seafoam", "#8FE3C0", fender: "Seafoam Green"),
-  swatch(seafoam-deep, "Seafoam deep", "#00785C"),
+  swatch(blue-soft, "Blue soft", "#E6EFF9", "Ice Blue Metallic"),
+  swatch(blue, "Pastel blue", "#BFD8F0", "Sonic Blue"),
+  swatch(blue-deep, "Deep blue", "#2E5F8F", "Lake Placid Blue"),
+  swatch(seafoam-soft, "Seafoam soft", "#DFF5E9", "Surf Green"),
+  swatch(seafoam, "Seafoam", "#8FE3C0", "Sea Foam Green"),
+  swatch(seafoam-deep, "Seafoam deep", "#00785C", "Sherwood Green Metallic"),
 )
 
 #speaker-note[
@@ -251,38 +311,23 @@
 
 == Anti-AI Design
 
+#let anti(title, fill, body) = card(fill: fill)[
+  #display(size: 24pt)[Anti #title]
+  #v(-0.4em)
+  #text(size: 18pt, body)
+]
 #grid(
   columns: (1fr, 1fr),
   gutter: 18pt,
-  card(fill: sand)[
-    #display(size: 24pt)[Anti Dashboards]
-    #v(-0.4em)
-    #text(size: 18pt)[No tiny low contrast texts, no
-      eyebrows texts before every headings,
-      no gradient backgrounds.
-    ]
+  anti([Dashboards], sand)[
+    No tiny low contrast texts, no eyebrows texts before every headings, no gradient backgrounds.
   ],
-  card(fill: blue-soft)[
-    #display(size: 24pt)[Anti Inter]
-    #v(-0.4em)
-    #text(
-      size: 18pt,
-    )[#display[Truculenta] + Alegreya Sans.
-      This combination was settled after roughly
-      4 hours of research + countless more hours kerning.
-    ]
+  anti([Inter], blue-soft)[
+    #display[Truculenta] + Alegreya Sans. This combination was settled after roughly 4 hours of research + countless more hours kerning.
   ],
 
-  card(fill: pink-sand)[
-    #display(size: 24pt)[Anti Corporate]
-    #v(-0.4em)
-    #text(size: 18pt)[Hand-drawn arrows, an arm cut-out, stickers à la Neo Brutalism.]
-  ],
-  card(fill: seafoam-soft)[
-    #display(size: 24pt)[Anti Thoughtlessness]
-    #v(-0.4em)
-    #text(size: 18pt)[We keep it simple stupid.]
-  ],
+  anti([Corporate], pink-sand)[Hand-drawn graphics and stickers à la Neo Brutalism.],
+  anti([Thoughtlessness], seafoam-soft)[We keep it simple stupid.],
 )
 
 #speaker-note[
@@ -299,24 +344,28 @@
 
 == Layout & Motions
 
-#grid(
-  columns: (1fr, 1fr),
-  gutter: 18pt,
-  card(fill: sand)[
-    #display(size: 24pt)[Layout]
-    - Shared header, nav and footer
-    - Alternating full-width panels
-    - Mobile first: one column by default
-    - Breakpoints at `40rem`, `56rem`, `768px`
-  ],
-  card(fill: seafoam-soft)[
-    #display(size: 24pt)[Animations]
-    - Handwritten CSS only: 17 `@keyframes`
-    - Simulates early 2010s slideshow
-    - Respects `prefers-reduced-motion`
-    - 13 of 17 on `transform` + `opacity`
-  ],
-)
+#[
+  #set text(size: 19pt)
+  #set list(spacing: 0.7em)
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 18pt,
+    card(fill: sand)[
+      #display(size: 24pt)[Layout]
+      - Shared header, nav and footer
+      - Alternating full-width panels
+      - Mobile first: one column by default
+      - Breakpoints at `40rem`, `56rem`, `768px`
+    ],
+    card(fill: seafoam-soft)[
+      #display(size: 24pt)[Animations]
+      - Handwritten #ac[CSS] only: 17 `@keyframes`
+      - Simulates early 2010s slideshow
+      - Respects `prefers-reduced-motion`
+      - 13 of 17 on `transform` + `opacity`
+    ],
+  )
+]
 #v(0.2em)
 ```css
 @media (prefers-reduced-motion: no-preference) {
@@ -334,13 +383,42 @@
   Demo: show the homepage at desktop and phone widths, and let the hero animation play.
 ]
 
-== Accessibility & Inclusion
+== Accessibility
 
-- WCAG AA contrast: ≥ 4.5 : 1
-- Landmarks labelled with `aria-labelledby`
-- Errors and results announced: `role="alert"`, `role="status"`
-- `lang` on every translated quote
-- Inclusive form: 4 gender options, names in any script
+#let contrast(fg, bg, pair, ratio) = box(width: 100%, fill: bg, stroke: 2pt + ink, inset: (x: 12pt, y: 8pt), grid(
+  columns: (auto, 1fr),
+  align: (left + horizon, right + horizon),
+  display(size: 34pt, fill: fg)[Aa], text(size: 16pt, fill: fg)[*#ratio : 1* \ #raw(pair)],
+))
+#text(size: 17pt)[By all accounts, every single text on our page *smashes* the _#ac[WCAG]_ #ac[AA] standard:]
+#v(-0.3em)
+#grid(
+  columns: (1fr,) * 4,
+  column-gutter: 14pt,
+  contrast(ink, bg, "ink / bg", "16.4"),
+  contrast(muted, bg, "muted / bg", "6.6"),
+  contrast(blue-deep, bg, "blue-deep / bg", "6.2"),
+  contrast(ink, blue, "ink / blue", "12.1"),
+)
+#v(0.4em)
+#let a11y(label, code) = (display(size: 22pt, label), code)
+#grid(
+  columns: (auto, 1fr),
+  column-gutter: 18pt,
+  row-gutter: 12pt,
+  align: (left + horizon, left),
+  ..a11y[Landmarks][```html
+  <section aria-labelledby="jobs-title">
+    <h1 id="jobs-title">Open positions</h1>
+  ```],
+  ..a11y[Announced][```html
+  <p class="form-errors" role="alert"><?= e($error) ?></p>
+  <p class="lede" role="status"><?= count($jobs) ?> positions match …</p>
+  ```],
+  ..a11y[Language][```html
+  <p class="quote" lang="<?= e($m['quote_lang']) ?>"><?= e($m['quote']) ?></p>
+  ```],
+)
 
 #speaker-note[
   We checked every text colour against WCAG AA. Decorative images have empty alt text; the illustration has a real description.
@@ -350,8 +428,6 @@
   Form errors use `role=alert` and the search count uses `role=status`, so both are read out when they appear. Form inputs have visible labels, and the login form uses autocomplete hints so password managers fill it in.
 
   About-page quotes are in Vietnamese, German and English, and each carries its own lang so it's pronounced correctly.
-
-  The application form offers female, male, non-binary and prefer not to say, and name validation accepts letters from any script, so Nguyễn and Ø'Brien both pass.
 
   This is the "accessible and inclusive" part of our G04 topic, applied to our own site.
 ]
@@ -367,7 +443,6 @@
   height: height,
   fill: fill,
   stroke: 2pt + ink,
-  radius: 4pt,
   inset: (x: 12pt, y: 9pt),
   below: below,
   align(horizon)[#raw(name) #h(1fr) #text(size: 16pt, fill: muted, what)],
@@ -385,26 +460,22 @@ include 'nav.inc';
 <?php include 'footer.inc'; ?>
 ```
 
-// The page-content box stretches so the stack matches the code block's height.
-#layout(size => {
-  let gutter = 28pt
-  let code-height = measure(block(width: (size.width - gutter) * 1.3 / 2.3, php-sample)).height
-  grid(
-    columns: (1fr, 1.3fr),
-    column-gutter: gutter,
-    row-gutter: 14pt,
-    block(height: code-height)[
-      #part("header.inc", "<head>, brand, slogan", fill: sand)
-      #part("nav.inc", "links + aria-current", fill: blue-soft)
-      #part("jobs.php", "page content", height: 1fr)
-      #part("footer.inc", "footer", fill: sand, below: 0pt)
-    ],
-    php-sample,
+#grid(
+  columns: (1fr, 1.3fr),
+  column-gutter: 28pt,
+  row-gutter: 14pt,
+  // The page-content box stretches so the stack matches the code block's height.
+  layout(size => block(height: measure(block(width: size.width * 1.3, php-sample)).height)[
+    #part("header.inc", "<head>, brand, slogan", fill: sand)
+    #part("nav.inc", "links + aria-current", fill: blue-soft)
+    #part("jobs.php", "page content", height: 1fr)
+    #part("footer.inc", "footer", fill: sand, below: 0pt)
+  ]),
+  php-sample,
 
-    text(size: 18pt)[Database and session pages share `functions.inc`: `db_connect()` · `e()`],
-    text(size: 18pt)[About page: `SELECT * FROM about` replaces hard-coded cards],
-  )
-})
+  text(size: 18pt)[Database and session pages share `functions.inc`: `db_connect()` · `e()`],
+  text(size: 18pt)[About page: `SELECT * FROM about` replaces hard-coded cards],
+)
 
 #speaker-note[
   Markup that was copied onto every page now lives in includes. Each page sets a title, its stylesheets and the current page, then includes them; the nav uses `current_page` to mark the active link.
@@ -419,7 +490,6 @@ include 'nav.inc';
 #let key(label, fill) = box(
   fill: fill,
   stroke: 1pt + ink,
-  radius: 3pt,
   inset: (x: 4pt, y: 2pt),
   baseline: 20%,
   text(size: 10pt, weight: "bold", label),
@@ -428,13 +498,12 @@ include 'nav.inc';
 #let UQ = key("UQ", blue)
 #let IDX = key("IDX", seafoam)
 #let FK = key("FK", sand)
-#let col(name, type, ..keys) = (raw(name), text(size: 15pt, fill: muted, type), keys.pos().join(h(3pt)))
+#let col(name, type, ..keys) = (raw(name), ac(size: 15pt, fill: muted, type), keys.pos().join(h(3pt)))
 #let entity(name, note, fill, ..cols) = card(inset: 0pt)[
   #block(fill: fill, width: 100%, inset: (x: 12pt, y: 7pt), below: 0pt, stroke: (bottom: 2pt + ink))[
     #display(size: 22pt, name) #h(1fr) #text(size: 14pt, fill: muted, note)
   ]
-  #set text(size: 13pt)
-  #show raw: set text(size: 12.5pt)
+  #show raw: set text(size: 13.5pt)
   #table(
     columns: (auto, 1fr, auto),
     stroke: (x, y) => if y > 0 { (top: 0.5pt + ink.lighten(75%)) },
@@ -465,9 +534,7 @@ include 'nav.inc';
   ),
   pad(top: 0.75cm, align(center, diagram(
     spacing: (2.2cm, 2.9cm),
-    edge-stroke: 2pt + ink,
-    mark-scale: 70%,
-    edge((0, 0), (0.5, 0), (0.5, 0.207), (1, 0.207), "<|-", corner-radius: 4pt),
+    edge((0, 0), (0.5, 0), (0.5, 0.207), (1, 0.207), "<|-"),
     node((0.5, -0.15), text(size: 13pt, fill: muted)[foreign key]),
   ))),
   entity(
@@ -536,7 +603,7 @@ include 'nav.inc';
     #card(fill: seafoam-soft)[
       #display(size: 20pt)[Design Decisions]
       #v(-0.4em)
-      #set text(size: 15pt)
+      #set text(size: 18pt)
       #set list(spacing: 0.6em)
       - `utf8mb4_unicode_ci`: "nguyen" finds "Nguyễn"
       - `(last_name, first_name)`: leftmost prefix
@@ -583,21 +650,21 @@ include 'nav.inc';
 #by("Minh")
 
 #[
-  #set text(size: 15pt)
-  #align(center, diagram(
+  #set text(size: 18pt)
+  #align(center, flowchart(
     spacing: (18pt, 20pt),
-    edge-stroke: 2pt + ink,
-    mark-scale: 70%,
     flow-node((0, 0), [`jobs.php`], fill: blue),
     flow-node((2, 0), [all jobs, \ by job number], fill: blue-soft),
-    flow-node((0, 1), [`search.php?q=`], fill: blue),
-    flow-node((1, 1), [UTF-8 check, \ ≤ 100 chars], fill: sand),
-    flow-node((2, 1), [`LIKE` on 7 \ columns], fill: blue-soft),
-    flow-node((3, 0.5), [`job_card()` \ escapes fields], fill: seafoam-soft),
-    flow-node((4, 0.5), [`apply.php` \ job pre-selected], fill: sand),
     edge((0, 0), (2, 0), "-|>"),
+    pause,
+    flow-node((0, 1), [`search.php?q=`], fill: blue),
+    flow-node((1, 1), [#ac[UTF]-8 check, \ ≤ 100 chars], fill: sand),
+    flow-node((2, 1), [`LIKE` on 7 \ columns], fill: blue-soft),
     edge((0, 1), (1, 1), "-|>"),
     edge((1, 1), (2, 1), "-|>"),
+    pause,
+    flow-node((3, 0.5), [`job_card()` \ escapes fields], fill: seafoam-soft),
+    flow-node((4, 0.5), [`apply.php` \ job pre-selected], fill: sand),
     edge((2, 0), (3, 0.5), "-|>"),
     edge((2, 1), (3, 0.5), "-|>"),
     edge((3, 0.5), (4, 0.5), "-|>"),
@@ -644,31 +711,43 @@ include 'nav.inc';
 #by("Quang")
 
 #[
-  #set text(size: 17pt)
-  #align(center, diagram(
+  #set text(size: 19pt)
+  #align(center, flowchart(
     spacing: (56pt, 40pt),
-    edge-stroke: 2pt + ink,
-    mark-scale: 70%,
     flow-node((0, 0), [`apply.php` \ form], fill: sand),
     flow-node((1, 0), [`process_eoi.php` \ clean + validate], fill: seafoam-soft),
+    edge((0, 0), (1, 0), "-|>", ac[POST]),
+    pause,
     flow-node((2, 0), [job ref \ in `jobs`?], fill: blue),
     flow-node((3, 0), [`INSERT` \ into `eoi`], fill: blue),
-    flow-node((3, 1), [confirmation \ + EOI number], fill: seafoam-soft),
-    flow-node((1, 1), [session: errors \ + previous answers], fill: rgb("#FFE1D9")),
-    edge((0, 0), (1, 0), "-|>", [POST]),
+    flow-node((3, 1), [confirmation \ + #ac[EOI] number], fill: seafoam-soft),
     edge((1, 0), (2, 0), "-|>", [valid]),
     edge((2, 0), (3, 0), "-|>", [yes]),
     edge((3, 0), (3, 1), "-|>"),
+    pause,
+    flow-node((1, 1), [session: errors \ + previous answers], fill: coral-soft),
     edge((1, 0), (1, 1), "-|>", text(fill: coral)[errors], label-side: left),
-    edge((2, 0), (1, 1), "-|>", text(fill: coral)[no], label-side: left),
+    edge((2, 0), (1, 1), "-|>", text(fill: coral)[no], label-side: left, bend: 30deg),
     edge((1, 1), (0, 0), "-|>", [redirect, \ pre-filled], label-side: left, bend: 30deg),
   ))
 ]
 
-#v(0.3em)
-#align(center, text(size: 19pt, fill: muted)[
-  Job ref `XXX00` · age 15–80 · postcode matches state · phone 8–12 digits · ≥ 1 skill
-])
+#v(0.2em)
+#card(inset: (x: 14pt, y: 10pt))[
+  #display(size: 22pt)[Server-side checks:]
+  #v(-0.5em)
+  #set text(size: 17pt)
+  #grid(
+    columns: (auto, 1fr, auto, 1fr),
+    column-gutter: (12pt, 28pt, 12pt),
+    row-gutter: 9pt,
+    [*Job ref*], [3 letters + 2 digits, e.g. `FED01`], [*Name*], [letters only, up to 20 characters],
+
+    [*Date of birth*], [valid date, aged 15–80], [*Postcode*], [first digit fits the state (#ac[VIC]: 3 or 8)],
+
+    [*Phone*], [8–12 digits], [*Skills*], [at least one ticked],
+  )
+]
 
 #speaker-note[
   The browser's checks can be bypassed, so `process_eoi.php` re-checks every field. Opening it directly without a POST redirects to the form.
@@ -685,20 +764,20 @@ include 'nav.inc';
 #by("Dang")
 
 #[
-  #set text(size: 16pt)
-  #align(center, diagram(
+  #set text(size: 19pt)
+  #align(center, flowchart(
     spacing: (64pt, 26pt),
-    edge-stroke: 2pt + ink,
-    mark-scale: 70%,
     flow-node((0, 0), [`login.php` \ form], fill: sand),
     flow-node((1, 0), [`password_verify` \ passes?], fill: blue),
-    flow-node((2, 0), [new \ session ID], fill: seafoam-soft),
+    edge((0, 0), (1, 0), "-|>", ac[POST]),
+    pause,
+    flow-node((2, 0), [new \ session #ac[ID]], fill: seafoam-soft),
     flow-node((3, 0), [`manage.php`], fill: seafoam-soft),
-    flow-node((1, 1), [same error for wrong \ user or password], fill: rgb("#FFE1D9")),
-    edge((0, 0), (1, 0), "-|>", [POST], label-sep: 8pt),
-    edge((1, 0), (2, 0), "-|>", [yes], label-sep: 8pt),
+    edge((1, 0), (2, 0), "-|>", [yes]),
     edge((2, 0), (3, 0), "-|>"),
-    edge((1, 0), (1, 1), "-|>", text(fill: coral)[no], label-side: right, label-sep: 8pt),
+    pause,
+    flow-node((1, 1), [return error], fill: coral-soft),
+    edge((1, 0), (1, 1), "-|>", text(fill: coral)[no], label-side: right),
     edge((1, 1), (0, 0), "-|>", bend: 25deg),
   ))
 ]
@@ -707,8 +786,10 @@ include 'nav.inc';
   columns: (1fr, 1.3fr),
   gutter: 28pt,
   [
+    #set text(size: 19pt)
+    #set list(spacing: 0.7em)
     - `HttpOnly`, `SameSite=Strict` cookie
-    - CSRF token on every manager form
+    - #ac[CSRF] token on every manager form
     - `require_login()` guards `manage.php`
   ],
   [
@@ -777,27 +858,26 @@ include 'nav.inc';
 
 == Security Mitigations
 
-#let th(it) = display(size: 19pt, fill: ink, upper(it))
-#show table: it => {
-  set text(size: 19pt)
-  show raw: set text(size: 14pt)
-  it
-}
-#table(
-  columns: (1fr, 2.5fr, 1.1fr),
-  stroke: (x, y) => (bottom: 1.5pt + ink),
-  fill: (x, y) => if y == 0 { coral } else if calc.even(y) { sand },
-  inset: (x: 12pt, y: 8pt),
-  align: horizon,
-  table.header(th[Threat], th[Defence], th[Where]),
-  [SQL injection], [Prepared statements for all user input], [all pages],
-  [XSS], [`e()` escapes user values in HTML], [`functions.inc`],
-  [CSRF], [Session token, checked with `hash_equals`], [`auth.inc`],
-  [Session hijack], [New ID on login; `HttpOnly`, `SameSite=Strict`], [`login.php`, `functions.inc`],
-  [Password leak], [Only bcrypt hashes stored], [`user` table],
-  [Bad input], [Server-side validation + `ENUM`s + foreign key], [`process_eoi.php`],
-  [Repeated actions], [Post/Redirect/Get + flash message], [`manage.php`],
-)
+#let th(it) = display(size: 19pt, upper(it))
+#[
+  #set text(size: 19pt)
+  #show raw: set text(size: 14pt)
+  #table(
+    columns: (1fr, 2.5fr, 1.1fr),
+    stroke: (x, y) => (bottom: 1.5pt + ink),
+    fill: (x, y) => if y == 0 { coral } else if calc.even(y) { sand },
+    inset: (x: 12pt, y: 8pt),
+    align: horizon,
+    table.header(th[Threat], th[Defence], th[Where]),
+    [#ac[SQL] Injection], [Prepared statements for all user input], [all pages],
+    [#ac[XSS]], [`e()` escapes user values in #ac[HTML]], [`functions.inc`],
+    [#ac[CSRF]], [Session token, checked with `hash_equals`], [`auth.inc`],
+    [Session Hijack], [New #ac[ID] on login; `HttpOnly`, `SameSite=Strict`], [`login.php`, `functions.inc`],
+    [Password Leak], [Only bcrypt hashes stored], [`user` table],
+    [Bad Input], [Server-side validation + `ENUM`s + foreign key], [`process_eoi.php`],
+    [Repeated Actions], [Post/Redirect/Get + flash message], [`manage.php`],
+  )
+]
 
 #speaker-note[
   A one-slide summary of the PHP section, mapped to the common web attacks.
