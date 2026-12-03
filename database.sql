@@ -1,9 +1,3 @@
--- =====================================================================
--- Core Technology (COS10026 Group 1) - combined database
--- Import:  mysql -u root < database.sql      (or phpMyAdmin > Import)
--- Creates the database and the jobs, eoi, user and about tables,
--- with seed data. Safe to re-import: it drops and recreates the tables.
--- =====================================================================
 
 CREATE DATABASE IF NOT EXISTS core_technology
     CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -14,11 +8,7 @@ DROP TABLE IF EXISTS jobs;
 DROP TABLE IF EXISTS user;
 DROP TABLE IF EXISTS about;
 
--- ---------------------------------------------------------------------
--- jobs: one row per open position (content from the Part 1 Jobs page)
--- job_ref: 5 characters, 3 letters + 2 digits (matches apply form pattern)
--- List fields hold one item per line; split on "\n" when displaying.
--- ---------------------------------------------------------------------
+-- Create jobs structure
 CREATE TABLE jobs (
     job_ref          CHAR(5)      NOT NULL PRIMARY KEY,
     title            VARCHAR(100) NOT NULL,
@@ -68,12 +58,7 @@ INSERT INTO jobs VALUES
  'Proficiency in Python and a solid understanding of machine learning, algorithms, and data structures.\nExperience with machine learning frameworks such as TensorFlow, PyTorch, or Scikit-learn.\nStrong analytical and problem-solving skills, with the ability to develop and maintain efficient AI solutions.',
  'Familiarity with large language models (LLMs), natural language processing, or computer vision.\nExperience with cloud-based AI services, model deployment, or MLOps tools.');
 
--- ---------------------------------------------------------------------
 -- eoi: expressions of interest submitted through apply.php
--- One column per form field; each skill checkbox is a 0/1 column.
--- process_eoi.php must also run this CREATE TABLE IF NOT EXISTS,
--- so keep the two in sync.
--- ---------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS eoi (
     EOInumber          INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
     job_ref            CHAR(5)      NOT NULL,
@@ -99,11 +84,7 @@ CREATE TABLE IF NOT EXISTS eoi (
     INDEX idx_eoi_name (last_name, first_name)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ---------------------------------------------------------------------
 -- user: manager accounts for manage.php
--- Marker account: admin / admin (bcrypt hash from PHP password_hash();
--- check with password_verify()).
--- ---------------------------------------------------------------------
 CREATE TABLE user (
     user_id       INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
     username      VARCHAR(50)  NOT NULL UNIQUE,
@@ -115,9 +96,7 @@ CREATE TABLE user (
 INSERT INTO user (username, password_hash, role) VALUES
 ('admin', '$2y$12$CLH.deul9iZSjcFXULvhHeLz.2CSXuA4pYttz9rv39LAbDiAjjPhK', 'admin');
 
--- ---------------------------------------------------------------------
 -- about: group member details and contributions for about.php
--- ---------------------------------------------------------------------
 CREATE TABLE about (
     member_id          TINYINT UNSIGNED NOT NULL PRIMARY KEY,  -- display order
     full_name          VARCHAR(60)  NOT NULL,
