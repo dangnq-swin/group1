@@ -38,20 +38,19 @@
   face
 }))
 
-#let by(name) = place(top + right, dy: -2.05em, dx: -1.4cm, box(
+#let by(name) = place(top + right, dy: -47pt, dx: -1.4cm, box(
   fill: seafoam-soft,
   stroke: 1.5pt + ink,
   inset: (x: 10pt, y: 5pt),
-  text(size: 14pt)[Presenter: *#name*],
+  text(size: 14pt, fill: ink)[Presenter: *#name*],
 ))
 
-// Touying passes none as the body, since sections here have none.
-#let section-slide(config: (:), _) = touying-slide-wrapper(self => {
+#let section-slide(config: (:), body) = touying-slide-wrapper(self => {
   self = utils.merge-dicts(self, config-page(fill: blue, header: none, footer: none), config)
   touying-slide(
     self: self,
     setting: it => align(horizon, it),
-    display(size: 56pt, utils.display-current-heading(level: 1)),
+    body + display(size: 56pt, utils.display-current-heading(level: 1)),
   )
 })
 
@@ -69,6 +68,7 @@
   config-page(fill: bg, margin: (x: 1.8cm, top: 1.9cm, bottom: 1.4cm)),
   config-common(
     new-section-slide-fn: section-slide,
+    receive-body-for-new-section-slide-fn: true,
     handout: sys.inputs.at("handout", default: "false") == "true",
   ),
   config-colors(primary: blue-deep, neutral-light: muted),
@@ -99,6 +99,7 @@
 #let flowchart = touying-reducer.with(reduce: diagram, cover: fletcher.cetz.draw.hide.with(bounds: true))
 
 #title-slide[
+  #by("Doanh")
   #pdfpc.config(default-transition: (type: "fade", duration-seconds: 0.3))
   #align(left)[
     #image("/slides/images/swinburne-logo.svg", height: 2cm)
@@ -113,7 +114,11 @@
 
 = Intro & Background
 
+#by("Doanh")
+
 == Meet the Team
+
+#by("Doanh")
 
 #let member(name, role) = card[*#name* \ #text(size: 19pt, fill: muted, role)]
 #grid(
@@ -139,6 +144,8 @@
 ]
 
 == Assignment
+
+#by("Minh")
 
 #card(fill: blue)[
   *Topic G04: Educational Technology Company* \
@@ -175,6 +182,8 @@
 ]
 
 == Site Map
+
+#by("Minh")
 
 #let chip(name, fill) = box(
   fill: fill,
@@ -267,7 +276,11 @@
 
 = Design & Layout
 
+#by("Quang")
+
 == Palette: Inspired by Guitars
+
+#by("Dang")
 
 #let swatch(c, name, hex, fender) = stack(
   spacing: 6pt,
@@ -311,6 +324,8 @@
 
 == Anti-AI Design
 
+#by("Quang")
+
 #let anti(title, fill, body) = card(fill: fill)[
   #display(size: 24pt)[Anti #title]
   #v(-0.4em)
@@ -343,6 +358,8 @@
 ]
 
 == Layout & Motions
+
+#by("Dang")
 
 #[
   #set text(size: 19pt)
@@ -384,6 +401,8 @@
 ]
 
 == Accessibility
+
+#by("Dang")
 
 #let contrast(fg, bg, pair, ratio) = box(width: 100%, fill: bg, stroke: 2pt + ink, inset: (x: 12pt, y: 8pt), grid(
   columns: (auto, 1fr),
@@ -433,6 +452,8 @@
 ]
 
 = PHP & Database
+
+#by("Doanh")
 
 == From HTML to PHP
 
@@ -516,6 +537,8 @@ include 'nav.inc';
 
 == Database Schema: Jobs & Applications
 
+#by("Minh")
+
 #grid(
   columns: (0.95fr, 2.3cm, 1.25fr),
   entity(
@@ -584,6 +607,8 @@ include 'nav.inc';
 ]
 
 == Database Schema: Accounts & Content
+
+#by("Doanh")
 
 #grid(
   columns: (1fr, 1.15fr),
@@ -858,6 +883,8 @@ include 'nav.inc';
 
 == Security Mitigations
 
+#by("Dang")
+
 #let th(it) = display(size: 19pt, upper(it))
 #[
   #set text(size: 19pt)
@@ -894,6 +921,7 @@ include 'nav.inc';
 ]
 
 #focus-slide(background: blue-deep)[
+  #by("Dang")
   #display(size: 64pt)[Fin.]
   #v(-0.6em)
   #text(size: 26pt)[Thanks for listening. Questions?]
